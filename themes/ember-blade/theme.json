@@ -1,0 +1,7 @@
+{
+  "id": "ember-blade",
+  "name": "Ember Blade (Procedural Demo)",
+  "description": "100% procedural Canvas & Web Audio crimson-gold ember slash with diagonal blade-split reveal. Zero external media required.",
+  "entry": "overlay.html",
+  "requiredAssets": []
+}

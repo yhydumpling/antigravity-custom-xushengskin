@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+body.windowed #stage {
+  border-radius: 8px;
+}
+
+body.windowed.platform-darwin #stage {
+  border-radius: 11px;
+}
+
+body.maximized #stage {
+  border-radius: 0;
+}
+
+#stage.revealing-fast {
+  opacity: 0;
+}
+
+#sceneWrap {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, #1d0905 0%, #0a0302 68%, #040101 100%);
+  overflow: hidden;
+}
+
+#sceneWrap.shaking {
+  animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  15%  { transform: translate3d(-10px, 7px, 0) scale(1.028); }
+  32%  { transform: translate3d(9px, -8px, 0) scale(1.02); }
+  52%  { transform: translate3d(-6px, 5px, 0) scale(1.012); }
+  74%  { transform: translate3d(4px, -3px, 0) scale(1.005); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+#fxCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#centerTitle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#centerTitle.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.title-main {
+  font-size: clamp(34px, 4.2vw, 58px);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  background: linear-gradient(135deg, #fff6dc 0%, #ffc46b 45%, #ff6c2c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(255, 118, 36, 0.72));
+}
+
+.title-sub {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: rgba(255, 224, 186, 0.78);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+#splitLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: none;
+}
+
+#splitLayer.active {
+  display: block;
+}
+
+.split-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.74s cubic-bezier(0.2, 0.9, 0.24, 1),
+    opacity 0.70s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.70s ease;
+}
+
+#splitTop {
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 0 82%);
+}
+
+#splitBottom {
+  clip-path: polygon(0 82%, 100% 22%, 100% 100%, 0 100%);
+}
+
+#splitLayer.splitting #splitTop {
+  transform: translate3d(-4.2%, -6.5%, 0) scale(1.025);
+  opacity: 0;
+  filter: blur(4px) brightness(1.2);
+}
+
+#splitLayer.splitting #splitBottom {
+  transform: translate3d(4.2%, 6.5%, 0) scale(1.025);
+  opacity: 0;
+  filter: blur(4px) brightness(1.2);
+}
+
+#slashSeam {
+  position: absolute;
+  left: -15%;
+  top: 52%;
+  width: 130%;
+  height: 5px;
+  transform-origin: center center;
+  transform: rotate(-31deg) scaleX(0);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 120, 20, 0) 0%,
+    rgba(255, 175, 58, 0.92) 20%,
+    rgba(255, 252, 236, 1) 50%,
+    rgba(255, 175, 58, 0.92) 80%,
+    rgba(255, 120, 20, 0) 100%
+  );
+  box-shadow: 0 0 18px rgba(255, 210, 110, 0.95), 0 0 38px rgba(255, 86, 16, 0.88);
+  opacity: 0;
+}
+
+#splitLayer.seam-flash #slashSeam {
+  animation: slashSeamFlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slashSeamFlash {
+  0%   { opacity: 0; transform: rotate(-31deg) scaleX(0.05) scaleY(1.6); }
+  25%  { opacity: 1; transform: rotate(-31deg) scaleX(1) scaleY(2.2); }
+  100% { opacity: 0; transform: rotate(-31deg) scaleX(1.08) scaleY(0.2); }
+}

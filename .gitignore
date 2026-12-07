@@ -1,0 +1,19 @@
+node_modules/
+release/
+dist/
+config.json
+native/win-tracker.exe
+native/mac-tracker
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep third-party copyrighted game media out of public Git commits.
+# Generate locally via `npm run build:sgs-assets` or drop files into themes/sgs-xusheng/assets/.
+themes/sgs-xusheng/assets/*.webm
+themes/sgs-xusheng/assets/*.mp4
+themes/sgs-xusheng/assets/*.wav
+themes/sgs-xusheng/assets/*.mp3
+themes/sgs-xusheng/assets/*.ogg
+themes/sgs-xusheng/assets/*.png
+themes/sgs-xusheng/assets/*.jpg

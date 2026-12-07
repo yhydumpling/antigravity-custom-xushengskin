@@ -1,0 +1,11 @@
+{
+  "theme": "ember-blade",
+  "targetExe": "",
+  "targetArgs": [
+    "--remote-debugging-port=0"
+  ],
+  "targetProcess": "Antigravity",
+  "windowStatePath": "",
+  "userName": "Starfarer",
+  "introVolume": 0.55
+}

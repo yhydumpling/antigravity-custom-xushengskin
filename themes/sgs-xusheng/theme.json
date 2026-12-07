@@ -1,0 +1,12 @@
+{
+  "id": "sgs-xusheng",
+  "name": "界徐盛 · 破军杀将 (带无双万军取首)",
+  "description": "界徐盛「破军杀将」出场 + 特殊跃空重劈 + 透明通道「无双 · 万军取首」叠加 + 斜向裂屏退场（需按 assets/README.md 本地生成或放入音视频素材）。",
+  "entry": "overlay.html",
+  "requiredAssets": [
+    "assets/sgs_xusheng.webm",
+    "assets/sgs_wushuang.webm",
+    "assets/sgs_voice_xusheng.wav",
+    "assets/sgs_wushuang.wav"
+  ]
+}

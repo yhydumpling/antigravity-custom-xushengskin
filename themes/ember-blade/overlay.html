@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Splash - Ember Blade</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body class="windowed">
+  <div id="stage">
+    <div id="sceneWrap">
+      <canvas id="fxCanvas"></canvas>
+      <div id="centerTitle">
+        <div class="title-main">ANTIGRAVITY</div>
+        <div id="titleSub" class="title-sub">IGNITING WORKSPACE</div>
+      </div>
+    </div>
+
+    <div id="splitLayer" aria-hidden="true">
+      <canvas id="splitTop" class="split-half"></canvas>
+      <canvas id="splitBottom" class="split-half"></canvas>
+      <div id="slashSeam"></div>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

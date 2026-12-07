@@ -1,0 +1,26 @@
+{
+  "name": "antigravity-custom-xushengskin",
+  "version": "1.0.0",
+  "description": "Cross-platform (Windows & macOS) customizable startup splash animation launcher for Antigravity Desktop with pluggable themes, window-matched bounds, and diagonal blade-split transitions.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "author": "yhydumpling",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yhydumpling/antigravity-custom-xushengskin.git"
+  },
+  "homepage": "https://github.com/yhydumpling/antigravity-custom-xushengskin#readme",
+  "bugs": {
+    "url": "https://github.com/yhydumpling/antigravity-custom-xushengskin/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "smoke-test": "electron . --smoke-test",
+    "build:sgs-assets": "node scripts/build-sgs-assets.mjs",
+    "build:win": "node scripts/build-win-portable.mjs",
+    "build:mac": "node scripts/build-mac-app.mjs"
+  },
+  "dependencies": {
+    "electron": "^35.0.0"
+  }
+}

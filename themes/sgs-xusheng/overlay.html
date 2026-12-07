@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Splash - 破军杀将</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body class="windowed">
+  <div id="stage">
+    <div id="darkBg"></div>
+
+    <div id="sceneWrap">
+      <video id="xushengVideo" src="assets/sgs_xusheng.webm" muted playsinline preload="auto"></video>
+      <div id="vignette"></div>
+      <div id="impactFlash"></div>
+      <video id="wushuangVideo" src="assets/sgs_wushuang.webm" muted playsinline preload="auto"></video>
+      <canvas id="fxCanvas"></canvas>
+
+      <div id="subtitleBox" class="splash-ui">
+        <div id="subtitleText"></div>
+      </div>
+    </div>
+
+    <div id="splitLayer" aria-hidden="true">
+      <canvas id="splitTop" class="split-half"></canvas>
+      <canvas id="splitBottom" class="split-half"></canvas>
+      <div id="slashSeam"></div>
+    </div>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
